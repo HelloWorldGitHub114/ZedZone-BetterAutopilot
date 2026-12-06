@@ -12,6 +12,38 @@
 
 ---
 
+## 核心功能与游戏体验
+
+### 1. 解除原版龟速限制，绝大部分时间满速巡航
+
+- **真正跑满车辆极速**：原版自动驾驶即便在宽阔直道上也经常无法跑满车辆极速、动不动降速磨蹭。本模组按车辆真实物理极速与轮胎抓地力动态释放巡航速度，绝大部分路程稳稳保持满速飞驰，仅在急弯或狭窄隘口平滑降速，长途跑图效率直接翻倍。
+
+### 2. 大马路优先，进了树林也健步如飞
+
+- **平时走大路，进林照样流畅穿行**：原版自驾常常为了抄近路一头扎进树林，在树干之间来回进退卡死。本模组按车辆真实极速、路面等级与道路净空综合规划全局路线，平时优先沿宽阔连通大马路全速巡航；即便起终点就在野外林区或必须穿越密林，也能提前寻找宽敞林间通道顺畅绕树、健步如飞，告别原地跟树干斗智斗勇。
+- **提前看清车周真实障碍**：起跑与重算时自动结合已探索区块、实时车周物理障碍（精准识别硬墙、月台、铁丝网、车辆残骸、树干与可开启铁门）以及手动临时接管后的位置变化，无缝后台重算路线不冻帧。
+- **不可达终点友好处理**：目的地误点在封闭墙内、深林死角或障碍正中时，会自动停靠在门外最近的可安全驶达位置，不再反复顶墙空转。
+
+### 3. 告别一路乱撞东西，丝滑过弯与自动调头脱困
+
+- **不再无脑硬怼障碍**：原版自驾在城镇与路边经常无视围墙、车辆残骸、路灯、围栏和停放车辆，一路磕碰掉车血甚至卡死。本模组全程配备实时避障与弧形扫掠安全护盾，常规巡航稳妥绕开各类硬障碍与路边杂物；默认直接驶过普通站立丧尸不被吓停（可配置关闭），并始终严格礼让友方人类与幸存者。
+- **过弯不乱刹车**：提前预判前方弯道半径与路面宽度，开阔大弯保持高巡航车速顺滑切弯，仅在急弯或狭窄隘口平稳降速。
+- **窄处自主调头**：面对死胡同、反向起步或路障堵路时，自动规划干净利落的几把倒车调头或绕行弧线，不原地抽搐、不来回乱撞。
+
+### 4. 科幻路面 AR 导航与顶部 AI 状态面板（默认 `F8` 一键显隐）
+
+自动驾驶启动后，会在游戏世界路面（严格位于车身下方，不遮挡车辆与高草视野）投射半透明流动引导光带与终点全息信标环，同时在屏幕顶部展示紧凑的 AI 决策信息卡（实时车速 / 目标车速、剩余里程与预计抵达时间、当前路况净空与决策状态）；光带颜色会随巡航、过弯、调头或避险状态自动变化，AI 的驾驶意图一目了然。
+
+| 61 区堡垒出南门平滑切入主路 | 复杂停车场丝滑绕车驶出 |
+| :---: | :---: |
+| ![61区出南门AR导航](./assets/ar_area61_exit.jpg) | ![停车场绕车AR导航](./assets/ar_parking_bypass.jpg) |
+
+| 建筑实心墙外安全就近停靠 | 深夜乡道琥珀金弯道控速 AR |
+| :---: | :---: |
+| ![封闭建筑墙外停靠](./assets/ar_building_stop.jpg) | ![深夜乡道弯道控速AR](./assets/ar_night_curve_pace.jpg) |
+
+---
+
 ## 原版 AI vs Better Autopilot v1.0.0 实测基线对比
 
 ![原版 AI vs Better Autopilot v1.0.0 实测基准对比](./assets/benchmark_comparison.jpg)
@@ -44,38 +76,6 @@
 | **181 路线汇总** | **113/181 (62.4%)** | **181/181 (100%)** | **35/181 (19.3%)** | **177/181 (97.8%)** | **817 → 0 (-100%)** | **1,275 → 17 (-98.7%)** | **+83% 至 +139%** |
 
 > 说明\*：本模组在 181 条路线中对墙体、建筑、树木、钢栏与车辆残骸保持 **0 次硬碰撞**；仅有的 17 次擦碰均发生在四周被木栅栏完全围死的“死路破笼”脱困场景中（默认配置下仅无路可走时才会低速撞开薄木栏）。
-
----
-
-## 核心功能与游戏体验
-
-### 1. 科幻路面 AR 导航与顶部 AI 状态面板（默认 `F8` 一键显隐）
-
-自动驾驶启动后，会在游戏世界路面（严格位于车身下方，不遮挡车辆与高草视野）投射半透明流动引导光带与终点全息信标环，同时在屏幕顶部展示紧凑的 AI 决策信息卡（实时车速 / 目标车速、剩余里程与预计抵达时间、当前路况净空与决策状态）；光带颜色会随巡航、过弯、调头或避险状态自动变化，AI 的驾驶意图一目了然。
-
-| 61 区堡垒出南门平滑切入主路 | 复杂停车场丝滑绕车驶出 |
-| :---: | :---: |
-| ![61区出南门AR导航](./assets/ar_area61_exit.jpg) | ![停车场绕车AR导航](./assets/ar_parking_bypass.jpg) |
-
-| 建筑实心墙外安全就近停靠 | 深夜乡道琥珀金弯道控速 AR |
-| :---: | :---: |
-| ![封闭建筑墙外停靠](./assets/ar_building_stop.jpg) | ![深夜乡道弯道控速AR](./assets/ar_night_curve_pace.jpg) |
-
-### 2. 解除原版龟速限制，绝大部分时间满速巡航
-
-- **真正跑满车辆极速**：原版自动驾驶即便在宽阔直道上也经常无法跑满车辆极速、动不动降速磨蹭。本模组按车辆真实物理极速与轮胎抓地力动态释放巡航速度，绝大部分路程稳稳保持满速飞驰，仅在急弯或狭窄隘口平滑降速，长途跑图效率直接翻倍。
-
-### 3. 大马路优先，进了树林也健步如飞
-
-- **平时走大路，进林照样流畅穿行**：原版自驾常常为了抄近路一头扎进树林，在树干之间来回进退卡死。本模组按车辆真实极速、路面等级与道路净空综合规划全局路线，平时优先沿宽阔连通大马路全速巡航；即便起终点就在野外林区或必须穿越密林，也能提前寻找宽敞林间通道顺畅绕树、健步如飞，告别原地跟树干斗智斗勇。
-- **提前看清车周真实障碍**：起跑与重算时自动结合已探索区块、实时车周物理障碍（精准识别硬墙、月台、铁丝网、车辆残骸、树干与可开启铁门）以及手动临时接管后的位置变化，无缝后台重算路线不冻帧。
-- **不可达终点友好处理**：目的地误点在封闭墙内、深林死角或障碍正中时，会自动停靠在门外最近的可安全驶达位置，不再反复顶墙空转。
-
-### 4. 告别一路乱撞东西，丝滑过弯与自动调头脱困
-
-- **不再无脑硬怼障碍**：原版自驾在城镇与路边经常无视围墙、车辆残骸、路灯、围栏和停放车辆，一路磕碰掉车血甚至卡死。本模组全程配备实时避障与弧形扫掠安全护盾，常规巡航稳妥绕开各类硬障碍与路边杂物；默认直接驶过普通站立丧尸不被吓停（可配置关闭），并始终严格礼让友方人类与幸存者。
-- **过弯不乱刹车**：提前预判前方弯道半径与路面宽度，开阔大弯保持高巡航车速顺滑切弯，仅在急弯或狭窄隘口平稳降速。
-- **窄处自主调头**：面对死胡同、反向起步或路障堵路时，自动规划干净利落的几把倒车调头或绕行弧线，不原地抽搐、不来回乱撞。
 
 ---
 
@@ -175,6 +175,16 @@ dotnet run -c Release --project .\sim\AutopilotSim\AutopilotSim.csproj -- --comp
 - **Steam Workshop**: https://steamcommunity.com/sharedfiles/filedetails/?id=3851657402
 - **Collection**: [Better ZED ZONE (All Mods)](https://steamcommunity.com/sharedfiles/filedetails/?id=3846591879)
 
+### Highlights & Mod Compatibility
+
+- **Full Top-Speed Cruising, Road-First Routing & Brisk Forest Traversal**: Fixes vanilla autopilot's sluggish speed cap so your vehicle cruises at its true top speed for the vast majority of the trip. Prefers wide connected highways over dense forests—and even when starting or ending inside woods, smoothly threads through tree gaps at brisk speed instead of getting stuck. Scans live surrounding obstacles, slows smoothly only when curves or tight gates demand it, yields strictly to friendly humans (optionally ignoring standard zombies), and executes clean multi-point U-turns in tight spaces.
+- **Sci-Fi World AR Path & AI Status HUD (`F8`)**: Ground-projected translucent directional chevrons (rendered cleanly beneath your vehicle), destination beacon ring, and a compact top AI telemetry bar showing current/target speed, ETA, clearance, and live state colors.
+- **Automatic Mod Compatibility**:
+  - **ZedRoadFix (`3846459735`)**: Preserves all road repairs, wreck clearing, tree pushback, and map road styling while letting Better Autopilot handle routing & driving seamlessly.
+  - **Universal Autopilot Chip**: Keeps the chip item, crafting, engine-bay slot, battery consumption, and save compatibility intact while upgrading driving/routing to Better Autopilot and silencing duplicate debug lines.
+  - **Zedtool - Mod Settings (`3838476805`)**: Full live in-game tuning via `F7` (`BepInEx/config/zedzone.betterautopilot.cfg`).
+  - **Custom Vehicles & Props**: Reads generic physical dimensions & durability dynamically—compatible with third-party content mods out of the box.
+
 ### Vanilla AI vs Better Autopilot v1.0.0 Benchmarks
 
 **1. Live In-Game 1× Physics (5 Second-Island Scenarios, Electric Van, 528-Chunk Real Save)**
@@ -197,13 +207,3 @@ dotnet run -c Release --project .\sim\AutopilotSim\AutopilotSim.csproj -- --comp
 | **181-Route Total** | **62.4% arrival · 817 hard hits · 1,275 scrapes** | **100% arrival · 0 hard hits (-100%) · 17 dead-end fence breakouts (-98.7%)** | **+83% to +139%** |
 
 *\*The only 17 scrapes occur during intentional low-speed breakouts through flimsy wooden fences in sealed dead-end enclosures; hard walls, trees, steel gates, and vehicle wrecks remain at **0** hits.*
-
-### Highlights & Mod Compatibility
-
-- **Sci-Fi World AR Path & AI Status HUD (`F8`)**: Ground-projected translucent directional chevrons (rendered cleanly beneath your vehicle), destination beacon ring, and a compact top AI telemetry bar showing current/target speed, ETA, clearance, and live state colors.
-- **Full Top-Speed Cruising, Road-First Routing & Brisk Forest Traversal**: Fixes vanilla autopilot's sluggish speed cap so your vehicle cruises at its true top speed for the vast majority of the trip. Prefers wide connected highways over dense forests—and even when starting or ending inside woods, smoothly threads through tree gaps at brisk speed instead of getting stuck. Scans live surrounding obstacles, slows smoothly only when curves or tight gates demand it, yields strictly to friendly humans (optionally ignoring standard zombies), and executes clean multi-point U-turns in tight spaces.
-- **Automatic Mod Compatibility**:
-  - **ZedRoadFix (`3846459735`)**: Preserves all road repairs, wreck clearing, tree pushback, and map road styling while letting Better Autopilot handle routing & driving seamlessly.
-  - **Universal Autopilot Chip**: Keeps the chip item, crafting, engine-bay slot, battery consumption, and save compatibility intact while upgrading driving/routing to Better Autopilot and silencing duplicate debug lines.
-  - **Zedtool - Mod Settings (`3838476805`)**: Full live in-game tuning via `F7` (`BepInEx/config/zedzone.betterautopilot.cfg`).
-  - **Custom Vehicles & Props**: Reads generic physical dimensions & durability dynamically—compatible with third-party content mods out of the box.
