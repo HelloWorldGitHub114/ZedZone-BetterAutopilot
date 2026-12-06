@@ -1,0 +1,7 @@
+{
+  "name": "Better Autopilot / 更好的自动驾驶",
+  "version": "1.0.0",
+  "author": "HelloWorldGitHub114",
+  "description": "《隔离区》纯客户端自动驾驶 AI 全面升级：全局优选大路避实墙、流畅过弯绕障、多把倒车脱困、科幻路面 AR 引导箭头与 AI 状态面板，兼容 ZedRoadFix、通用自驾芯片与 Zedtool (F7)，MIT 开源。",
+  "enabled": true
+}
