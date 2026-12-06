@@ -51,14 +51,7 @@
 
 ### 1. 科幻路面 AR 导航与顶部 AI 状态面板（默认 `F8` 一键显隐）
 
-自动驾驶启动后，会在游戏世界路面（严格位于车身下方，不遮挡车辆与高草视野）投射半透明流动引导光带与终点全息信标环，同时在屏幕顶部展示紧凑的 AI 决策信息卡（实时车速 / 目标车速、剩余里程与预计抵达时间、当前路况净空与决策状态）。
-
-- **全息青蓝**：正常巡航（公路高速 / 城镇畅行）
-- **琥珀金**：弯道控速 / 狭窄缝隙通过 / 前方新区块缓冲降速
-- **霓虹紫**：多把倒车调头 / 局部绕行脱困
-- **炽橙**：主动穿越可破坏木栅栏（仅死路破笼或开启绕路破栏阈值时触发）
-- **珊瑚红**：前方安全护盾紧急避险 / 礼让友方人类幸存者
-- **天蓝**：动态路况后台无停顿重算 / 手动临时接管中
+自动驾驶启动后，会在游戏世界路面（严格位于车身下方，不遮挡车辆与高草视野）投射半透明流动引导光带与终点全息信标环，同时在屏幕顶部展示紧凑的 AI 决策信息卡（实时车速 / 目标车速、剩余里程与预计抵达时间、当前路况净空与决策状态）；光带颜色会随巡航、过弯、调头或避险状态自动变化，AI 的驾驶意图一目了然。
 
 | 61 区堡垒出南门平滑切入主路 | 复杂停车场丝滑绕车驶出 |
 | :---: | :---: |
@@ -158,6 +151,10 @@ pwsh -NoProfile -File .\build.ps1 -GameDir "<你的 ZED ZONE 安装路径>"
 dotnet run -c Release --project .\sim\AutopilotSim\AutopilotSim.csproj -- --compare-vanilla --no-svg
 dotnet run -c Release --project .\sim\AutopilotSim\AutopilotSim.csproj -- --compare-vanilla --stress 60 --no-svg
 ```
+
+## 问题反馈与持续维护
+
+废土地形、建筑布局与各类模组组合十分复杂，难免还存在未覆盖到的边角场景。如果使用中遇到卡住、路线怪异、特定载具或跨模组兼容问题，非常欢迎在 [Steam 创意工坊评论区](https://steamcommunity.com/sharedfiles/filedetails/?id=3851657402) 或 [GitHub Issues](https://github.com/HelloWorldGitHub114/ZedZone-BetterAutopilot/issues) 留言反馈（排查问题时可在配置或游戏内 `F7` 临时将 `VerboseLog` 改为 `true`，附上截图或 `BepInEx\logs\BetterAutopilot\` 下的对应日志），会持续跟进修复。
 
 ## 开源协议
 
