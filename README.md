@@ -61,9 +61,9 @@
 | :---: | :---: |
 | ![封闭建筑墙外停靠](./assets/ar_building_stop.jpg) | ![深夜乡道弯道控速AR](./assets/ar_night_curve_pace.jpg) |
 
-### 2. 大马路优先，不再一头扎进树林跟树斗智斗勇
+### 2. 大马路优先，进了树林也健步如飞
 
-- **拒绝盲目切密林**：原版自驾常常为了抄近路一头扎进树林，在树干之间来回进退卡死。本模组按车辆真实极速、路面等级与道路净空综合规划全局路线，让宽阔公路自然胜过狭窄密林与坑洼荒地，并在直道上贴近车辆极速稳定巡航。
+- **平时走大路，进林照样流畅穿行**：原版自驾常常为了抄近路一头扎进树林，在树干之间来回进退卡死。本模组按车辆真实极速、路面等级与道路净空综合规划全局路线，平时优先沿宽阔连通大马路贴近极速巡航；即便起终点就在野外林区或必须穿越密林，也能提前寻找宽敞林间通道顺畅绕树、健步如飞，告别原地跟树干斗智斗勇。
 - **提前看清车周真实障碍**：起跑与重算时自动结合已探索区块、实时车周物理障碍（精准识别硬墙、月台、铁丝网、车辆残骸、树干与可开启铁门）以及手动临时接管后的位置变化，无缝后台重算路线不冻帧。
 - **不可达终点友好处理**：目的地误点在封闭墙内、深林死角或障碍正中时，会自动停靠在门外最近的可安全驶达位置，不再反复顶墙空转。
 
@@ -197,7 +197,7 @@ dotnet run -c Release --project .\sim\AutopilotSim\AutopilotSim.csproj -- --comp
 ### Highlights & Mod Compatibility
 
 - **Sci-Fi World AR Path & AI Status HUD (`F8`)**: Ground-projected translucent directional chevrons (rendered cleanly beneath your vehicle), destination beacon ring, and a compact top AI telemetry bar showing current/target speed, ETA, clearance, and live state colors.
-- **Road-First Global Routing & Smooth Cornering**: Prefers wide connected highways over dense forests, scans live surrounding obstacles, slows smoothly only when curves or tight gates demand it, yields strictly to friendly humans (optionally ignoring standard zombies), and executes clean multi-point U-turns in tight spaces.
+- **Road-First Global Routing & Brisk Forest Traversal**: Prefers wide connected highways over dense forests—and even when starting or ending inside woods, smoothly threads through tree gaps at brisk speed instead of getting stuck. Scans live surrounding obstacles, slows smoothly only when curves or tight gates demand it, yields strictly to friendly humans (optionally ignoring standard zombies), and executes clean multi-point U-turns in tight spaces.
 - **Automatic Mod Compatibility**:
   - **ZedRoadFix (`3846459735`)**: Preserves all road repairs, wreck clearing, tree pushback, and map road styling while letting Better Autopilot handle routing & driving seamlessly.
   - **Universal Autopilot Chip**: Keeps the chip item, crafting, engine-bay slot, battery consumption, and save compatibility intact while upgrading driving/routing to Better Autopilot and silencing duplicate debug lines.
