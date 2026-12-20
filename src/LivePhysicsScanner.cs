@@ -626,6 +626,7 @@ namespace ZedZone.BetterAutopilot
                     Mathf.Abs(veh.speedFloat) > 1.0f &&
                     vehFwd.sqrMagnitude > 0.5f;
 
+                UnityAutopilotBridge.SyncTowedTrailerRigidbodies(veh);
                 var liveMap = LivePhysicsScanner.ScanAroundVehicle(startPos, goalPos, hasGoal, vehFwd, activelyDriving, veh.m_rigidbody);
                 if (liveMap != null)
                     LivePhysicsScanner.PublishLatest(liveMap);

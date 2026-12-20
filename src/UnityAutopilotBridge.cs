@@ -106,10 +106,80 @@ namespace ZedZone.BetterAutopilot
         private static bool s_hasStaticCacheOrigin;
         private static Il2CppReferenceArray<Collider2D> s_radarHits;
 
+        // 当前驾驶车辆挂接拖车的刚体原生指针缓存（1.1.0+ 房车/集装箱拖挂支持，零每帧堆分配）
+        private static readonly IntPtr[] s_towedRbPtrs = new IntPtr[4];
+        private static int s_towedRbCount;
+
         internal static void ClearStaticColliderCache()
         {
             StaticColliderCache.Clear();
             s_hasStaticCacheOrigin = false;
+            s_towedRbCount = 0;
+        }
+
+        internal static void SyncTowedTrailerRigidbodies(BasicVehicle veh)
+        {
+            s_towedRbCount = 0;
+            if (veh == null) return;
+
+            IntPtr selfPtr = IL2CPP.Il2CppObjectBaseToPtr(veh);
+            BasicVehicle cur = veh.towedTrailer;
+            int hops = 0;
+            while (cur != null && hops < s_towedRbPtrs.Length)
+            {
+                hops++;
+                IntPtr curPtr = IL2CPP.Il2CppObjectBaseToPtr(cur);
+                if (curPtr == IntPtr.Zero || curPtr == selfPtr) break;
+                var trb = cur.m_rigidbody;
+                if (trb != null)
+                {
+                    IntPtr rbPtr = IL2CPP.Il2CppObjectBaseToPtr(trb);
+                    if (rbPtr != IntPtr.Zero)
+                    {
+                        bool dup = false;
+                        for (int i = 0; i < s_towedRbCount; i++)
+                        {
+                            if (s_towedRbPtrs[i] == rbPtr) { dup = true; break; }
+                        }
+                        if (dup) break;
+                        s_towedRbPtrs[s_towedRbCount++] = rbPtr;
+                    }
+                }
+                cur = cur.towedTrailer;
+            }
+
+            var tractor = veh.towedBy;
+            if (tractor != null && s_towedRbCount < s_towedRbPtrs.Length)
+            {
+                var trb = tractor.m_rigidbody;
+                if (trb != null)
+                {
+                    IntPtr rbPtr = IL2CPP.Il2CppObjectBaseToPtr(trb);
+                    if (rbPtr != IntPtr.Zero)
+                    {
+                        bool dup = false;
+                        for (int i = 0; i < s_towedRbCount; i++)
+                        {
+                            if (s_towedRbPtrs[i] == rbPtr) { dup = true; break; }
+                        }
+                        if (!dup) s_towedRbPtrs[s_towedRbCount++] = rbPtr;
+                    }
+                }
+            }
+        }
+
+        internal static bool IsSelfOrTowedRb(Rigidbody2D hitRb, Rigidbody2D selfRb)
+        {
+            if (hitRb == null) return false;
+            if (selfRb != null && hitRb == selfRb) return true;
+            if (s_towedRbCount == 0) return false;
+            IntPtr hitPtr = IL2CPP.Il2CppObjectBaseToPtr(hitRb);
+            if (hitPtr == IntPtr.Zero) return false;
+            for (int i = 0; i < s_towedRbCount; i++)
+            {
+                if (s_towedRbPtrs[i] == hitPtr) return true;
+            }
+            return false;
         }
 
         private static bool IsLikelyMovableStaticName(string goName)
@@ -627,6 +697,8 @@ namespace ZedZone.BetterAutopilot
                 {
                     return false;
                 }
+
+                SyncTowedTrailerRigidbodies(veh);
 
                 IntPtr apPtr = IL2CPP.Il2CppObjectBaseToPtr(ap);
                 if (apPtr == IntPtr.Zero) return false;
@@ -1241,7 +1313,7 @@ namespace ZedZone.BetterAutopilot
                 if (col == null || col.isTrigger) continue;
                 if (colPtr == IntPtr.Zero) colPtr = IL2CPP.Il2CppObjectBaseToPtr(col);
                 Rigidbody2D hitRb = col.attachedRigidbody;
-                if (selfRb != null && hitRb == selfRb) continue;
+                if (IsSelfOrTowedRb(hitRb, selfRb)) continue;
 
                 GameObject go = col.gameObject;
                 int layer = go != null ? go.layer : -1;
@@ -1324,7 +1396,7 @@ namespace ZedZone.BetterAutopilot
                 if (col.isTrigger) continue;
 
                 Rigidbody2D hitRb = col.attachedRigidbody;
-                if (selfRb != null && hitRb == selfRb) continue;
+                if (IsSelfOrTowedRb(hitRb, selfRb)) continue;
 
                 GameObject go = col.gameObject;
                 int layer = go != null ? go.layer : -1;
@@ -1693,7 +1765,7 @@ namespace ZedZone.BetterAutopilot
                 {
                     if (collider.isTrigger) continue;
                     Rigidbody2D hitRb = collider.attachedRigidbody;
-                    if (hitRb == selfRb) continue;
+                    if (IsSelfOrTowedRb(hitRb, selfRb)) continue;
                     int layer = collider.gameObject.layer;
                     if (layer is 9 or 10)
                     {
@@ -1794,7 +1866,7 @@ namespace ZedZone.BetterAutopilot
                 if (col.isTrigger) continue;
 
                 Rigidbody2D hitRb = col.attachedRigidbody;
-                if (selfRb != null && hitRb == selfRb) continue;
+                if (IsSelfOrTowedRb(hitRb, selfRb)) continue;
 
                 GameObject go = col.gameObject;
                 int layer = go != null ? go.layer : -1;
@@ -2410,6 +2482,7 @@ namespace ZedZone.BetterAutopilot
                 if (handler == null) return;
 
                 var selfRb = veh.m_rigidbody;
+                SyncTowedTrailerRigidbodies(veh);
                 Vector3 p3 = handler.transform.position;
                 Vector3 r3 = handler.transform.right;
                 float headingDeg = MathF.Atan2(r3.y, r3.x) * (180f / MathF.PI);
@@ -2457,7 +2530,7 @@ namespace ZedZone.BetterAutopilot
                 {
                     Collider2D col = s_broadHits[i];
                     if (col == null || col.isTrigger) continue;
-                    if (selfRb != null && col.attachedRigidbody == selfRb) continue;
+                    if (IsSelfOrTowedRb(col.attachedRigidbody, selfRb)) continue;
 
                     int layer = col.gameObject != null ? col.gameObject.layer : -1;
                     bool isCharLayer = layer == 9 || layer == 10;

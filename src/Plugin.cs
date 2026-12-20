@@ -23,7 +23,7 @@ namespace ZedZone.BetterAutopilot
     {
         public const string PluginGuid = "zedzone.betterautopilot";
         public const string PluginName = "Better Autopilot";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.0.1";
 
         internal static ManualLogSource Logs;
         internal static Harmony HarmonyInstance;
